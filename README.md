@@ -1,5 +1,11 @@
 # DNS Server Configuration on RHEL (BIND9)
 
+# NOTE :- The screenshots demonstrating the setup and testing of the DNS servers are organized in the repository as follows:
+
+Primary-DNS/ – Contains screenshots of the master DNS configuration, zone files, and verification tests.
+
+Secondary-DNS/ – Contains screenshots of the slave DNS configuration, zone transfers, and query tests.
+
 ## Overview
 This project demonstrates the setup of a Master–Slave DNS architecture using BIND on RHEL within a local LAN environment.
 
