@@ -1,0 +1,14 @@
+# Forward Zone File
+
+$TTL 1D
+@       IN SOA  ns1.civilguru.com. postmaster.civilguru.com. (
+                                        2025092701  ; serial
+                                        1D          ; refresh
+                                        1H          ; retry
+                                        1W          ; expire
+                                        3H )        ; minimum
+
+        IN      NS      ns1.civilguru.com.
+
+ns1     IN      A       192.168.0.110
+pc1     IN      A       192.168.0.120

@@ -1,0 +1,13 @@
+# Reverse Zone File
+
+$TTL 1D
+@       IN      SOA     ns1.civilguru.com. postmaster.civilguru.com. (
+                              2025092701 ; Serial
+                              1D       ; Refresh
+                              1H       ; Retry
+                              1W     ; Expire
+                              3H )    ; Minimum TTL0.168.192
+
+        IN      NS      ns1.civilguru.com.
+
+110     IN      PTR     ns1.civilguru.com.

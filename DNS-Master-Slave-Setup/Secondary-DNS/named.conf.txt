@@ -1,0 +1,56 @@
+// named.conf
+
+// Implemented secure access control using listen-on and allow-query same as I did in Master DNS.
+
+options {
+        listen-on port 53 { 127.0.0.1; 192.168.0.115; };
+        listen-on-v6 port 53 { ::1; };
+        directory       "/var/named";
+        dump-file       "/var/named/data/cache_dump.db";
+        statistics-file "/var/named/data/named_stats.txt";
+        memstatistics-file "/var/named/data/named_mem_stats.txt";
+        secroots-file   "/var/named/data/named.secroots";
+        recursing-file  "/var/named/data/named.recursing";
+        allow-query     { localhost; 192.168.0.0/24; };
+        recursion yes;
+
+        dnssec-validation yes;
+
+        managed-keys-directory "/var/named/dynamic";
+        geoip-directory "/usr/share/GeoIP";
+
+        pid-file "/run/named/named.pid";
+        session-keyfile "/run/named/session.key";
+
+};
+
+logging {
+        channel default_debug {
+                file "data/named.run";
+                severity dynamic;
+        };
+};
+
+zone "." IN {
+        type hint;
+        file "named.ca";
+};
+
+// Secondary (slave) DNS zone for civilguru.com
+// This server pulls zone data from the master server at 192.168.0.110 via AXFR zone transfer
+
+zone "civilguru.com" {
+        type slave;
+        file "slaves/civilguru.com.db";
+        masters { 192.168.0.110; };
+};
+
+zone "0.168.192.in-addr.arpa" IN {
+    type slave;
+    file "slaves/192.168.0.rev";
+    masters { 192.168.0.110; };
+};
+
+include "/etc/named.rfc1912.zones";
+include "/etc/named.root.key";
+
